@@ -1,0 +1,56 @@
+<launch>
+    <arg name="drone_id" default="0"/>
+
+    <arg name="map_size_x" default="26"/>
+    <arg name="map_size_y" default="20"/>
+    <arg name="map_size_z" default="3"/>
+
+    <arg name="init_x" default="-15.0"/>
+    <arg name="init_y" default="-9.0"/>
+    <arg name="init_z" default="0.1"/> 
+    <!-- <arg name="init_x" default="-15.0"/>
+    <arg name="init_y" default="3.0"/>
+    <arg name="init_z" default="0.1"/> -->
+
+    <arg name="odom_topic" default="visual_slam/odom"/>
+
+    <!-- random map generator: use the same parameters as the original launch -->
+    <node pkg="map_generator" name="random_forest" type="random_forest" output="screen">
+        <param name="map/x_size" value="$(arg map_size_x)"/>
+        <param name="map/y_size" value="$(arg map_size_y)"/>
+        <param name="map/z_size" value="$(arg map_size_z)"/>
+        <param name="map/resolution" value="0.1"/>
+
+        <param name="ObstacleShape/seed" value="1"/>
+        <!-- <param name="ObstacleShape/use_fixed_seed" value="false"/> -->
+        <param name="ObstacleShape/use_fixed_seed" value="true"/>
+        <param name="map/obs_num" value="100"/>
+        <param name="map/circle_num" value="100"/>
+
+        <param name="ObstacleShape/lower_rad" value="0.5"/>
+        <param name="ObstacleShape/upper_rad" value="0.7"/>
+        <param name="ObstacleShape/lower_hei" value="0.0"/>
+        <param name="ObstacleShape/upper_hei" value="3.0"/>
+
+        <param name="ObstacleShape/radius_l" value="0.7"/>
+        <param name="ObstacleShape/radius_h" value="0.5"/>
+        <param name="ObstacleShape/z_l" value="0.7"/>
+        <param name="ObstacleShape/z_h" value="0.8"/>
+        <param name="ObstacleShape/theta" value="0.5"/>
+
+        <param name="pub_rate" value="1.0"/>
+        <param name="min_distance" value="0.8"/>
+    </node>
+
+    <!-- simulator / odom / local sensing -->
+    <include file="$(find ego_planner)/launch/include/simulator.xml">
+        <arg name="drone_id" value="$(arg drone_id)"/>
+        <arg name="map_size_x_" value="$(arg map_size_x)"/>
+        <arg name="map_size_y_" value="$(arg map_size_y)"/>
+        <arg name="map_size_z_" value="$(arg map_size_z)"/>
+        <arg name="init_x_" value="$(arg init_x)"/>
+        <arg name="init_y_" value="$(arg init_y)"/>
+        <arg name="init_z_" value="$(arg init_z)"/>
+        <arg name="odometry_topic" value="$(arg odom_topic)"/>
+    </include>
+</launch>

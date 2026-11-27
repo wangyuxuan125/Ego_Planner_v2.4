@@ -1,0 +1,45 @@
+# 编译产物 / 工作空间
+build/
+devel/
+install/
+logs/
+exp_logs/
+
+# ROS / catkin / colcon
+.catkin_workspace
+.catkin_tools/
+*_ws/
+
+# C/C++ 编译产物
+*.o
+*.so
+*.a
+*.out
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统
+.DS_Store
+
+# 数据集 / 日志 / 视频
+*.bag
+*.pcd
+*.mp4
+*.log
+
+# 大文件（按需添加）
