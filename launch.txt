@@ -12,25 +12,3 @@ roslaunch ego_planner run_planner_only.launch \
     target0_x:=15.0 \
     target0_y:=9.0 \
     target0_z:=1.0
-    
-    
-timev1 pathlongv1 
-29.78  39.32
-25.96  37.27
-31.09  39.70
-28.84  39.23
-29.57  39.27
-
-timev2 pathlongv2
-28.56  39.55
-28.79  39.95
-28.10  39.89
-31.00  41.07
-32.32  41.52
-
-timev3 pathlongv3
-27.43  39.08
-27.19  36.97
-25.48  36.80
-26.74  38.04
-27.41  37.97
